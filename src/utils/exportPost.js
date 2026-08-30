@@ -10,13 +10,26 @@ export async function exportPostAsPng(elementId, fileName = 'EstatePro-Property-
     throw new Error(`Element with id "${elementId}" not found`);
   }
 
+  // Ensure we get the precise bounding client rectangle dimensions
+  const rect = node.getBoundingClientRect();
+  const width = Math.ceil(rect.width);
+  const height = Math.ceil(rect.height);
+
   // Options for crisp, pixel-perfect render matching high-res social media format
   const options = {
-    quality: 0.98,
-    pixelRatio: 2.5, // Crisp 2.5x retina rendering
+    quality: 1,
+    pixelRatio: 2, // Crisp 2x retina rendering without overflow truncation
+    width: width,
+    height: height,
+    canvasWidth: width * 2,
+    canvasHeight: height * 2,
     cacheBust: true,
     style: {
-      transform: 'none', // Reset any hover scaling during screenshot
+      transform: 'none',
+      margin: '0',
+      maxWidth: 'none',
+      width: `${width}px`,
+      height: `${height}px`,
     },
     filter: (domNode) => {
       // Don't include control buttons or overlays if any inside card

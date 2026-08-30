@@ -1,3 +1,26 @@
+import cardVilla from '../assets/images/card-villa.jpg';
+import villaPool from '../assets/images/gallery/villa-pool.jpg';
+import mansionDusk from '../assets/images/gallery/mansion-dusk.jpg';
+import modernWhite from '../assets/images/gallery/modern-white.jpg';
+import luxuryApartment from '../assets/images/gallery/luxury-apartment.jpg';
+import glassVilla from '../assets/images/gallery/glass-villa.jpg';
+import estateEvening from '../assets/images/gallery/estate-evening.jpg';
+import minimalistHome from '../assets/images/gallery/minimalist-home.jpg';
+import resortVilla from '../assets/images/gallery/resort-villa.jpg';
+
+// Curated Open-Source High-End Real Estate Images (Unsplash / Open License)
+export const PROPERTY_IMAGES = [
+  { id: 'card-villa', name: 'Twilight Contemporary Villa', src: cardVilla },
+  { id: 'villa-pool', name: 'Infinity Pool Luxury Villa', src: villaPool },
+  { id: 'mansion-dusk', name: 'Grand Modern Mansion', src: mansionDusk },
+  { id: 'modern-white', name: 'Minimalist White Architecture', src: modernWhite },
+  { id: 'luxury-apartment', name: 'Skylight Penthouse Residence', src: luxuryApartment },
+  { id: 'glass-villa', name: 'Panoramic Glass Pavilion', src: glassVilla },
+  { id: 'estate-evening', name: 'Illuminated Sunset Estate', src: estateEvening },
+  { id: 'minimalist-home', name: 'Monochrome Designer Home', src: minimalistHome },
+  { id: 'resort-villa', name: 'Tropical Architectural Villa', src: resortVilla },
+];
+
 // Central Brand & Default Configuration
 export const BRAND_CONFIG = {
   name: "Estate Pro Realty",
@@ -17,39 +40,56 @@ export const DEFAULT_PROPERTY_DATA = {
   highlights: "3000 sq.ft · Corner plot · Ready to move",
 };
 
-// Available post creative templates
+// Available post creative templates & distinct layout styles
 export const CREATIVE_TEMPLATES = [
   {
-    id: "midnight-gold",
-    name: "Midnight & Gold",
-    description: "Deep luxury navy with refined 24K gold accents",
+    id: "executive-dark",
+    name: "Executive Dark",
+    styleType: "classic",
+    description: "Classic luxury navy with 24K gold geometric corners & framed visual",
     bgClass: "from-[#080d19] via-[#0c1427] to-[#060913]",
     accentColor: "#F59E0B",
     accentGlow: "rgba(245, 158, 11, 0.25)",
-    badgeBg: "bg-gradient-to-r from-amber-500/20 via-amber-400/20 to-amber-500/10 border-amber-400/40 text-amber-300",
-    pillBg: "bg-slate-900/80 border-amber-500/30 text-amber-100",
-    highlightIconColor: "#FBBF24"
+    layout: "framed"
+  },
+  {
+    id: "editorial-bleed",
+    name: "Editorial Full-Bleed",
+    styleType: "editorial",
+    description: "High-fashion Architectural Digest full-bleed photo with cinematic typography",
+    bgClass: "from-[#040711] via-[#090e1c] to-[#02040a]",
+    accentColor: "#FBBF24",
+    accentGlow: "rgba(251, 191, 36, 0.25)",
+    layout: "fullbleed"
+  },
+  {
+    id: "minimal-gold-frame",
+    name: "Golden Crest Minimal",
+    styleType: "minimal",
+    description: "Double gold inset borders, centered luxury serif, and sleek line dividers",
+    bgClass: "from-[#0a0a0f] via-[#121118] to-[#060609]",
+    accentColor: "#EAB308",
+    accentGlow: "rgba(234, 179, 8, 0.25)",
+    layout: "minimal"
   },
   {
     id: "sapphire-luxe",
     name: "Sapphire Royal",
-    description: "Rich cobalt and metallic platinum finish",
+    styleType: "sapphire",
+    description: "Rich cobalt night glow with crisp metallic highlights & dual tags",
     bgClass: "from-[#03112c] via-[#091e4a] to-[#040f24]",
     accentColor: "#60A5FA",
     accentGlow: "rgba(96, 165, 250, 0.25)",
-    badgeBg: "bg-gradient-to-r from-blue-500/20 via-sky-400/20 to-blue-500/10 border-blue-400/40 text-blue-300",
-    pillBg: "bg-slate-900/80 border-blue-500/30 text-blue-100",
-    highlightIconColor: "#93C5FD"
+    layout: "sapphire"
   },
   {
-    id: "emerald-estate",
-    name: "Emerald Horizon",
-    description: "Prestigious deep pine emerald with champagne gold",
+    id: "emerald-horizon",
+    name: "Emerald Prestige",
+    styleType: "emerald",
+    description: "Prestigious deep pine emerald with champagne gold accents",
     bgClass: "from-[#041612] via-[#07241e] to-[#03110e]",
     accentColor: "#34D399",
     accentGlow: "rgba(52, 211, 153, 0.25)",
-    badgeBg: "bg-gradient-to-r from-emerald-500/20 via-teal-400/20 to-emerald-500/10 border-emerald-400/40 text-emerald-300",
-    pillBg: "bg-slate-900/80 border-emerald-500/30 text-emerald-100",
-    highlightIconColor: "#6EE7B7"
+    layout: "emerald"
   }
 ];

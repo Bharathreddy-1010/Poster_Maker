@@ -6,13 +6,14 @@ import PreviewPanel from './components/PreviewPanel';
 import FeatureStrip from './components/FeatureStrip';
 import Footer from './components/Footer';
 import Toast from './components/Toast';
-import { BRAND_CONFIG, DEFAULT_PROPERTY_DATA, CREATIVE_TEMPLATES } from './config/brand';
+import { BRAND_CONFIG, DEFAULT_PROPERTY_DATA, CREATIVE_TEMPLATES, PROPERTY_IMAGES } from './config/brand';
 import { exportPostAsPng, copyDetailsToClipboard, sharePost } from './utils/exportPost';
 
 export default function App() {
   const [formData, setFormData] = useState(DEFAULT_PROPERTY_DATA);
   const [errors, setErrors] = useState({});
   const [selectedTemplate, setSelectedTemplate] = useState(CREATIVE_TEMPLATES[0]);
+  const [selectedImage, setSelectedImage] = useState(PROPERTY_IMAGES[0]);
   const [isGenerating, setIsGenerating] = useState(false);
   const [isDownloading, setIsDownloading] = useState(false);
   const [copiedText, setCopiedText] = useState(false);
@@ -42,6 +43,19 @@ export default function App() {
     return Object.keys(newErrors).length === 0;
   };
 
+  // Cycle image and style intelligently on each Generate
+  const cyclePosterStyleAndImage = () => {
+    // Pick next image from open-source gallery
+    const currentImgIndex = PROPERTY_IMAGES.findIndex(img => img.id === selectedImage.id);
+    const nextImg = PROPERTY_IMAGES[(currentImgIndex + 1) % PROPERTY_IMAGES.length];
+    setSelectedImage(nextImg);
+
+    // Pick next distinct layout/style template
+    const currentTmplIndex = CREATIVE_TEMPLATES.findIndex(t => t.id === selectedTemplate.id);
+    const nextTmpl = CREATIVE_TEMPLATES[(currentTmplIndex + 1) % CREATIVE_TEMPLATES.length];
+    setSelectedTemplate(nextTmpl);
+  };
+
   // Handle Generate Post button click
   const handleGenerate = () => {
     if (!validateForm()) {
@@ -50,16 +64,26 @@ export default function App() {
     }
 
     setIsGenerating(true);
-    // Smooth short generation state to give user clear feedback
+    // Automatically switch the poster style and property image on generation
+    cyclePosterStyleAndImage();
+
     setTimeout(() => {
       setIsGenerating(false);
-      showToast('Property creative generated successfully! ✨', 'success');
-      // Scroll smoothly to preview if on mobile
+      showToast('New post style generated with high-res photo! ✨', 'success');
       const previewElem = document.getElementById('preview-section');
       if (previewElem && window.innerWidth < 1024) {
         previewElem.scrollIntoView({ behavior: 'smooth' });
       }
-    }, 600);
+    }, 500);
+  };
+
+  // Randomize style and photo on demand
+  const handleRandomize = () => {
+    const randomImg = PROPERTY_IMAGES[Math.floor(Math.random() * PROPERTY_IMAGES.length)];
+    const randomTmpl = CREATIVE_TEMPLATES[Math.floor(Math.random() * CREATIVE_TEMPLATES.length)];
+    setSelectedImage(randomImg);
+    setSelectedTemplate(randomTmpl);
+    showToast(`Switched to "${randomTmpl.name}" style`, 'info');
   };
 
   // Handle Reset button click
@@ -116,7 +140,7 @@ export default function App() {
         showToast('Details copied to clipboard for sharing! 🔗', 'success');
       }
     } catch {
-      // User cancelled share modal or error
+      // Cancelled
     }
   };
 
@@ -150,6 +174,9 @@ export default function App() {
               propertyData={formData}
               selectedTemplate={selectedTemplate}
               onSelectTemplate={setSelectedTemplate}
+              selectedImage={selectedImage}
+              onSelectImage={setSelectedImage}
+              onRandomize={handleRandomize}
               onDownload={handleDownload}
               onCopy={handleCopy}
               onShare={handleShare}
