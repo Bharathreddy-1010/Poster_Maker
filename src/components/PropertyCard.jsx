@@ -33,13 +33,13 @@ export default function PropertyCard({ propertyData, template, image }) {
             className="w-full h-full object-cover object-center"
             crossOrigin="anonymous"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#050811] via-[#050811]/40 to-[#050811]/70" />
-          <div className="absolute inset-0 bg-black/25" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#050811] via-[#050811]/45 to-[#050811]/75" />
+          <div className="absolute inset-0 bg-black/20" />
         </div>
 
         {/* Top Floating Inset Bar */}
         <div className="relative z-10 pt-4 px-4 pb-2 flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2 bg-[#080d19]/85 backdrop-blur-md px-3 py-1.5 rounded-xl border border-white/10 shadow-lg min-w-0">
+          <div className="flex items-center gap-2 bg-[#080d19]/90 backdrop-blur-md px-3 py-1.5 rounded-xl border border-white/15 shadow-lg min-w-0 shrink-0">
             <div 
               className="w-5 h-5 rounded-lg flex items-center justify-center font-black text-[10px] shrink-0"
               style={{ backgroundColor: accent, color: '#000' }}
@@ -47,34 +47,36 @@ export default function PropertyCard({ propertyData, template, image }) {
               EP
             </div>
             <div className="flex flex-col min-w-0">
-              <span className="text-[11px] font-black tracking-widest text-white uppercase font-display leading-tight truncate">
+              <span className="text-[11px] font-black tracking-widest text-white uppercase font-display leading-tight whitespace-nowrap">
                 {BRAND_CONFIG.name}
               </span>
-              <span className="text-[7.5px] font-bold tracking-[0.2em] text-slate-300 uppercase truncate">
+              <span className="text-[7.5px] font-bold tracking-[0.2em] text-slate-300 uppercase whitespace-nowrap">
                 ARCHITECTURAL COLLECTION
               </span>
             </div>
           </div>
 
           <div 
-            className="px-2.5 py-1.5 rounded-xl backdrop-blur-md border text-[9.5px] font-extrabold uppercase tracking-wider flex items-center gap-1 shadow-lg shrink-0"
+            className="px-2.5 py-1.5 rounded-xl backdrop-blur-md border text-[9.5px] font-extrabold uppercase tracking-wider flex items-center gap-1 shadow-lg shrink-0 whitespace-nowrap"
             style={{ 
               backgroundColor: `${accent}25`, 
               borderColor: `${accent}60`,
               color: '#ffffff'
             }}
           >
-            <Sparkles className="w-2.5 h-2.5" style={{ color: accent }} />
-            <span>Curated Living</span>
+            <Sparkles className="w-2.5 h-2.5 shrink-0" style={{ color: accent }} />
+            <span className="whitespace-nowrap">Curated Living</span>
           </div>
         </div>
 
         {/* Center/Lower Information Area with High Contrast Typography */}
         <div className="relative z-10 px-5 pb-2 space-y-2.5">
           {/* Price Tag Inset */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-black/70 backdrop-blur-md border border-white/15">
-            <span className="text-[9px] uppercase tracking-wider text-slate-300 font-semibold">Starting At</span>
-            <span className="text-base font-extrabold text-white tracking-tight" style={{ color: accent }}>
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-black/80 backdrop-blur-md border border-white/20 whitespace-nowrap shrink-0 shadow-md">
+            <span className="text-[9px] uppercase tracking-wider text-slate-300 font-semibold whitespace-nowrap shrink-0">
+              Starting At
+            </span>
+            <span className="text-sm sm:text-base font-extrabold tracking-tight whitespace-nowrap shrink-0" style={{ color: accent }}>
               {formattedPrice}
             </span>
           </div>
@@ -85,28 +87,28 @@ export default function PropertyCard({ propertyData, template, image }) {
               {title}
             </h3>
             {subtitle && (
-              <p className="text-xs font-bold tracking-widest uppercase mt-1 drop-shadow-sm flex items-center gap-1.5" style={{ color: accent }}>
-                <span>◆</span> {subtitle}
+              <p className="text-xs font-bold tracking-widest uppercase mt-1 drop-shadow-sm flex items-center gap-1.5 whitespace-nowrap" style={{ color: accent }}>
+                <span>◆</span> <span className="whitespace-nowrap">{subtitle}</span>
               </p>
             )}
           </div>
 
           {/* Location Badge */}
-          <div className="flex items-center gap-1.5 text-xs text-slate-200">
+          <div className="flex items-center gap-1.5 text-xs text-slate-200 whitespace-nowrap">
             <MapPin className="w-3.5 h-3.5 shrink-0" style={{ color: accent }} />
-            <span className="font-medium truncate">{propertyData.location || "Prime Location"}</span>
+            <span className="font-medium truncate whitespace-nowrap">{propertyData.location || "Prime Location"}</span>
           </div>
 
           {/* Highlights in Elegant Glass Pills */}
           {highlightsList.length > 0 && (
-            <div className="flex flex-wrap gap-1.5 pt-1">
+            <div className="flex flex-wrap gap-1.5 pt-1 items-center">
               {highlightsList.map((highlight, index) => (
                 <span
                   key={index}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-black/65 backdrop-blur-md border border-white/15 text-[10px] font-semibold text-slate-100"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-black/75 backdrop-blur-md border border-white/20 text-[10px] font-semibold text-slate-100 whitespace-nowrap shrink-0 shadow-sm"
                 >
-                  <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: accent }} />
-                  <span>{highlight}</span>
+                  <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: accent }} />
+                  <span className="whitespace-nowrap">{highlight}</span>
                 </span>
               ))}
             </div>
@@ -114,14 +116,18 @@ export default function PropertyCard({ propertyData, template, image }) {
         </div>
 
         {/* Footer Contact Bar */}
-        <div className="relative z-10 m-3 p-3 rounded-xl bg-black/80 backdrop-blur-md border border-white/10 flex items-center justify-between text-xs">
-          <div className="flex items-center gap-2">
-            <div className="w-6 h-6 rounded-full flex items-center justify-center" style={{ backgroundColor: `${accent}25` }}>
-              <Phone className="w-3 h-3" style={{ color: accent }} />
+        <div className="relative z-10 m-3 p-3 rounded-xl bg-black/85 backdrop-blur-md border border-white/15 flex items-center justify-between gap-2 text-xs">
+          <div className="flex items-center gap-2 shrink-0">
+            <div className="w-6 h-6 rounded-full flex items-center justify-center shrink-0" style={{ backgroundColor: `${accent}25` }}>
+              <Phone className="w-3 h-3 shrink-0" style={{ color: accent }} />
             </div>
-            <span className="font-bold text-white tracking-wide">{BRAND_CONFIG.phone}</span>
+            <span className="font-bold text-white tracking-wide whitespace-nowrap text-[11px] sm:text-xs">
+              {BRAND_CONFIG.phone}
+            </span>
           </div>
-          <div className="text-[10px] text-slate-300 font-medium">{BRAND_CONFIG.website}</div>
+          <div className="text-[10px] text-slate-300 font-medium whitespace-nowrap truncate max-w-[180px]">
+            {BRAND_CONFIG.website}
+          </div>
         </div>
       </div>
     );
@@ -189,9 +195,9 @@ export default function PropertyCard({ propertyData, template, image }) {
           {highlightsList.length > 0 && (
             <div className="mt-2.5 flex items-center justify-center gap-2 flex-wrap">
               {highlightsList.map((highlight, index) => (
-                <div key={index} className="flex items-center text-[10px] font-medium text-slate-300">
+                <div key={index} className="flex items-center text-[10px] font-medium text-slate-300 whitespace-nowrap shrink-0">
                   {index > 0 && <span className="text-amber-500 mx-1.5">✦</span>}
-                  <span>{highlight}</span>
+                  <span className="whitespace-nowrap">{highlight}</span>
                 </div>
               ))}
             </div>
@@ -200,12 +206,12 @@ export default function PropertyCard({ propertyData, template, image }) {
 
         {/* Symmetrical Footer */}
         <div className="relative z-10 mx-5 mb-5 pt-2 pb-1 border-t border-amber-500/30 text-center space-y-1">
-          <div className="flex items-center justify-center gap-4 text-[11px] font-bold text-slate-200">
-            <span>{BRAND_CONFIG.phone}</span>
+          <div className="flex items-center justify-center gap-4 text-[11px] font-bold text-slate-200 whitespace-nowrap">
+            <span className="whitespace-nowrap">{BRAND_CONFIG.phone}</span>
             <span className="text-amber-500">|</span>
-            <span>{BRAND_CONFIG.website}</span>
+            <span className="whitespace-nowrap">{BRAND_CONFIG.website}</span>
           </div>
-          <p className="text-[9px] text-slate-400 italic">
+          <p className="text-[9px] text-slate-400 italic truncate">
             "{BRAND_CONFIG.tagline}"
           </p>
         </div>
@@ -360,10 +366,10 @@ export default function PropertyCard({ propertyData, template, image }) {
             {highlightsList.map((highlight, index) => (
               <span
                 key={index}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-slate-800/80 border border-slate-700/60 text-[10px] font-semibold text-slate-200 shadow-sm"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-slate-800/80 border border-slate-700/60 text-[10px] font-semibold text-slate-200 shadow-sm whitespace-nowrap shrink-0"
               >
-                <CheckCircle2 className="w-2.5 h-2.5" style={{ color: accent }} />
-                <span className="truncate max-w-[120px]">{highlight}</span>
+                <CheckCircle2 className="w-2.5 h-2.5 shrink-0" style={{ color: accent }} />
+                <span className="whitespace-nowrap">{highlight}</span>
               </span>
             ))}
           </div>
@@ -374,22 +380,22 @@ export default function PropertyCard({ propertyData, template, image }) {
       <div className="relative z-10 mx-3 mb-3 pt-2.5 pb-2 px-3.5 rounded-xl bg-slate-900/90 border border-slate-800/90 flex flex-col gap-1.5">
         <div className="flex items-center justify-between border-b border-slate-800/80 pb-1.5">
           {/* Phone */}
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-1.5 shrink-0">
             <div 
-              className="w-4 h-4 rounded-full flex items-center justify-center"
+              className="w-4 h-4 rounded-full flex items-center justify-center shrink-0"
               style={{ backgroundColor: `${accent}20` }}
             >
-              <Phone className="w-2.5 h-2.5" style={{ color: accent }} />
+              <Phone className="w-2.5 h-2.5 shrink-0" style={{ color: accent }} />
             </div>
-            <span className="text-[11px] font-bold tracking-wide text-white">
+            <span className="text-[11px] font-bold tracking-wide text-white whitespace-nowrap">
               {BRAND_CONFIG.phone}
             </span>
           </div>
 
           {/* Website */}
-          <div className="flex items-center gap-1.5 text-slate-400">
-            <Globe className="w-2.5 h-2.5 text-slate-400" />
-            <span className="text-[10px] font-medium text-slate-300">
+          <div className="flex items-center gap-1.5 text-slate-400 shrink-0">
+            <Globe className="w-2.5 h-2.5 text-slate-400 shrink-0" />
+            <span className="text-[10px] font-medium text-slate-300 whitespace-nowrap">
               {BRAND_CONFIG.website}
             </span>
           </div>
@@ -399,7 +405,7 @@ export default function PropertyCard({ propertyData, template, image }) {
         <div className="flex items-center justify-between text-[9px] text-slate-400 italic">
           <span className="truncate">"{BRAND_CONFIG.tagline}"</span>
           <span 
-            className="text-[8px] uppercase tracking-wider font-semibold shrink-0 ml-2"
+            className="text-[8px] uppercase tracking-wider font-semibold shrink-0 ml-2 whitespace-nowrap"
             style={{ color: accent }}
           >
             Verified Listing

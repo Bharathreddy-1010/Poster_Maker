@@ -10,7 +10,16 @@ export async function exportPostAsPng(elementId, fileName = 'EstatePro-Property-
     throw new Error(`Element with id "${elementId}" not found`);
   }
 
-  // Ensure we get the precise bounding client rectangle dimensions
+  // Ensure all fonts are ready before taking screenshot
+  try {
+    if (document.fonts && document.fonts.ready) {
+      await document.fonts.ready;
+    }
+  } catch {
+    // Continue if fonts API not supported
+  }
+
+  // Precise bounding client rectangle dimensions
   const rect = node.getBoundingClientRect();
   const width = Math.ceil(rect.width);
   const height = Math.ceil(rect.height);
@@ -21,9 +30,7 @@ export async function exportPostAsPng(elementId, fileName = 'EstatePro-Property-
     pixelRatio: 2, // Crisp 2x retina rendering without overflow truncation
     width: width,
     height: height,
-    canvasWidth: width * 2,
-    canvasHeight: height * 2,
-    cacheBust: true,
+    cacheBust: false, // Don't bust cache on fonts/images
     style: {
       transform: 'none',
       margin: '0',
